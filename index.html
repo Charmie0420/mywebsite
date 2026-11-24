@@ -3,16 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
+  <meta name="theme-color" content="#26352c">
+  <meta name="description" content="Explore Canbury Gardens through an illustrated map, photos, and park sounds.">
+  <title>Canbury Gardens · Sound Walk</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="map-screen" aria-label="Canbury Gardens sound walk">
+    <div class="map-world">
+      <div class="map-art">
+        <img class="park-map" src="images/Image%20(2).jpeg" alt="">
+      </div>
+      <button class="map-pin pin-one pin-large is-active" type="button" data-place="entrance" style="--x: 52%; --y: 8%; --mobile-x: 50%; --mobile-y: 8%;" aria-label="Explore Tree Bench">
+        <img src="images/Image%20(1).png" alt="">
+        <span class="pin-number">01</span><span class="pin-name">Tree bench</span>
+      </button>
+      <button class="map-pin pin-two pin-large" type="button" data-place="oak" style="--x: 30%; --y: 57%; --mobile-x: 30%; --mobile-y: 55%;" aria-label="Explore Pond Swans">
+        <img src="images/Image%20(3).png" alt="">
+        <span class="pin-number">02</span><span class="pin-name">Pond swans</span>
+      </button>
+      <button class="map-pin pin-large" type="button" data-place="meadow" style="--x: 85%; --y: 62%; --mobile-x: 72%; --mobile-y: 58%;" aria-label="Explore Autumn Tree">
+        <img src="images/Image%20(4).png" alt="">
+        <span class="pin-number">03</span><span class="pin-name">Autumn tree</span>
+      </button>
+      <button class="map-pin pin-four pin-large" type="button" data-place="entrance-four" style="--x: 32%; --y: 96%; --mobile-x: 36%; --mobile-y: 88%;" aria-label="Explore Entrance">
+        <img src="images/Image%20(5).png" alt="">
+        <span class="pin-number">04</span><span class="pin-name">Entrance</span>
+      </button>
+      <div class="map-vignette" aria-hidden="true"></div>
+    </div>
 
-  <h1>Hello Kingston</h1>
+    <header class="screen-header">
+      <a class="brand" href="#" aria-label="Canbury Gardens sound walk home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>FIELD NOTES <span class="brand-divider">/</span> CANBURY GARDENS</span>
+      </a>
+    </header>
 
-  <main>
-    <img src="images/Image.jpeg" alt="AA">
+    <div class="map-hint"><span class="hint-pointer" aria-hidden="true">↗</span> Click an illustration to explore</div>
+    <div class="walk-badge"><span>4 SCENES</span><i></i><span>ABOUT 20 MIN</span></div>
   </main>
+
+  <section class="detail-overlay" id="location-dialog" role="dialog" aria-modal="true" aria-labelledby="place-title" aria-hidden="true" hidden>
+    <button class="overlay-dismiss" type="button" tabindex="-1" aria-label="Close location details"></button>
+    <article class="location-card">
+      <button class="escape-button" id="escape-menu" type="button">
+        <span class="escape-key">ESC</span><span>Back to map</span>
+      </button>
+      <div class="detail-topline">
+        <span class="detail-index" id="place-index">LOCATION 01</span>
+        <span class="detail-category" id="place-category">REST · BENCH</span>
+      </div>
+      <figure class="place-photo">
+        <img id="place-image" src="images/Image%20(1).png" alt="Illustration of a park bench beneath an autumn tree">
+        <button class="photo-arrow photo-previous" id="photo-previous" type="button" aria-label="Show previous photo" hidden>‹</button>
+        <button class="photo-arrow photo-next" id="photo-next" type="button" aria-label="Show next photo" hidden>›</button>
+        <span class="photo-count" id="photo-count" hidden></span>
+        <figcaption id="photo-caption">A seat beneath the trees</figcaption>
+      </figure>
+      <div class="place-copy">
+        <h2 id="place-title">Tree bench</h2>
+        <p id="place-description">Take a seat beneath the trees. Let the breeze in the leaves set the pace for a slower walk.</p>
+        <div class="place-meta"><span aria-hidden="true">◷</span><span id="place-meta">Stay for about 3 minutes</span></div>
+      </div>
+
+      <div class="sound-panel">
+        <div class="sound-heading">
+          <span class="sound-icon" aria-hidden="true">♫</span>
+          <div><p class="section-kicker">SOUND CORNER</p><h3>Bring the park to you</h3></div>
+        </div>
+        <label class="sound-label" for="sound-select">Choose a sound</label>
+        <select id="sound-select">
+          <option value="white-noise">Soft white noise</option>
+        </select>
+        <div class="sound-controls">
+          <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span id="sound-toggle-label">Play sound</span>
+          </button>
+          <label class="volume-control" for="sound-volume"><span class="visually-hidden">Volume</span><span aria-hidden="true">◖</span><input id="sound-volume" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+        </div>
+        <label class="upload-audio" for="audio-files"><span aria-hidden="true">＋</span> Add my recordings</label>
+        <input id="audio-files" class="visually-hidden" type="file" accept="audio/*" multiple>
+        <p class="sound-hint" id="sound-status">Press play to start; pause whenever you like.</p>
+      </div>
+    </article>
+    <div class="swan-parade" aria-hidden="true">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+      <img src="images/white-swan-transparent.png" alt="">
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
