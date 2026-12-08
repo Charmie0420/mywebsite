@@ -530,6 +530,14 @@ function finishGardenBallGame() {
   gardenDecorationEntry.replaceChildren(maplePreview);
   gardenDecorationEntry.setAttribute("aria-label", "Continue decorating your maple");
   gardenDecorationEntry.hidden = false;
+  const messageLabel = "CART congratulates you: Congrats! It's a pretty maple!";
+  autumnMoodMessage.src = "images/117-4-transparent.png";
+  autumnMoodMessage.alt = messageLabel;
+  autumnMoodMessage.classList.add("is-final-message");
+  autumnMoodMessage.hidden = false;
+  autumnMoodButton.setAttribute("aria-label", messageLabel);
+  autumnMoodButton.title = messageLabel;
+  completedCartMessageIndex = -1;
   gardenBallFinish.hidden = true;
   gardenBallGame.hidden = true;
   gardenBallIntro.hidden = true;
@@ -875,6 +883,17 @@ photoPrevious.addEventListener("click", () => showPhoto(currentPhotoIndex - 1));
 photoNext.addEventListener("click", () => showPhoto(currentPhotoIndex + 1));
 autumnMoodButton.addEventListener("click", () => {
   chooseAutumnMoodImage();
+  if (gardenBallResultReady) {
+    chooseAutumnMoodMessage();
+    const messageIndex = autumnMoodMessages.indexOf(autumnMoodMessage.getAttribute("src"));
+    const messageLabel = `CART's original message ${messageIndex + 1} of ${autumnMoodMessages.length}`;
+    autumnMoodMessage.alt = messageLabel;
+    autumnMoodMessage.hidden = false;
+    autumnMoodButton.setAttribute("aria-label", messageLabel);
+    autumnMoodButton.title = messageLabel;
+    return;
+  }
+
   if (mapleMazeCompleted) {
     completedCartMessageIndex = (completedCartMessageIndex + 1) % autumnMoodMessages.length;
     const messageIndex = completedCartMessageIndex;
