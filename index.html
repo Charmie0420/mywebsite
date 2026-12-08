@@ -13,13 +13,11 @@
     <div class="map-world">
       <div class="map-art">
         <img class="park-map" src="images/Image%20(2).jpeg" alt="">
-        <button class="chair-hotspot" type="button" aria-label="Play Brewsmiths Cafe 9720" aria-pressed="false">
-          <img src="images/sound-play-button.png" alt="">
-        </button>
       </div>
+      <div class="garden-decoration-layer" id="garden-decoration-layer" aria-label="Garden decoration placement area" hidden></div>
       <button class="map-pin pin-one pin-large is-active" type="button" data-place="entrance" style="--x: 52%; --y: 8%; --mobile-x: 50%; --mobile-y: 8%;" aria-label="Explore Tree Bench">
         <img src="images/Image%20(1).png" alt="">
-        <span class="pin-name">Tree bench</span>
+        <span class="pin-name pin-name-graphic"><img src="images/21.png" alt="Tree bench"></span>
       </button>
       <button class="map-pin pin-two pin-large" type="button" data-place="oak" style="--x: 30%; --y: 57%; --mobile-x: 30%; --mobile-y: 55%;" aria-label="Explore Pond Swans">
         <img src="images/Image%20(3).png" alt="">
@@ -27,8 +25,38 @@
       </button>
       <button class="map-pin pin-large" type="button" data-place="meadow" style="--x: 85%; --y: 62%; --mobile-x: 72%; --mobile-y: 58%;" aria-label="Explore Autumn Tree">
         <img src="images/Image%20(4).png" alt="">
-        <span class="pin-name">Autumn tree</span>
+        <span class="pin-name pin-name-graphic"><img src="images/20.png" alt="Autumn tree"></span>
       </button>
+      <button class="map-autumn-mood" id="autumn-mood-button" type="button" aria-label="Change the autumn mood; tap three times to reveal the paper-cutting game" title="Change the autumn mood; tap three times to reveal the paper-cutting game" style="--x: 85%; --y: 62%; --mobile-x: 72%; --mobile-y: 58%;">
+        <img class="autumn-mood-character" id="autumn-mood-image" src="images/106-1.png" alt="" draggable="false">
+        <img class="autumn-mood-message" id="autumn-mood-message" src="images/107-1.png" alt="" draggable="false" hidden>
+      </button>
+      <button class="paper-game-entry" id="paper-game-entry" type="button" aria-label="Open the paper-cutting game" hidden>
+        <img id="paper-game-entry-image" src="images/109-5.png" alt="" draggable="false">
+      </button>
+      <button class="maple-game-entry" id="maple-game-entry" type="button" aria-label="Start the maple maze game" style="--x: 85%; --y: 62%; --mobile-x: 72%; --mobile-y: 58%;" hidden>
+        <img src="images/110-1.png" alt="" draggable="false">
+      </button>
+      <button class="garden-decoration-entry" id="garden-decoration-entry" type="button" aria-label="Start garden decorating activity" style="--x: 85%; --y: 62%; --mobile-x: 72%; --mobile-y: 58%;" hidden>
+        <img src="images/113-2-transparent.png" alt="" draggable="false">
+      </button>
+      <aside class="garden-decoration-tools" id="garden-decoration-tools" aria-label="Garden decorations" hidden>
+        <div class="garden-decoration-options" role="group" aria-label="Choose a decoration">
+          <button type="button" data-garden-decoration="autumn-tree" aria-label="Choose autumn tree" aria-pressed="false">
+            <img src="images/20.png" alt="">
+          </button>
+          <button type="button" data-garden-decoration="tree-bench" aria-label="Choose tree bench" aria-pressed="false">
+            <img src="images/21.png" alt="">
+          </button>
+          <button type="button" data-garden-decoration="orange-leaf" aria-label="Choose orange leaf" aria-pressed="false">
+            <img src="images/103.png" alt="">
+          </button>
+          <button type="button" data-garden-decoration="gold-leaf" aria-label="Choose gold leaf" aria-pressed="false">
+            <img src="images/104.png" alt="">
+          </button>
+        </div>
+        <button class="garden-decoration-done" id="garden-decoration-done" type="button">Done decorating</button>
+      </aside>
       <button class="map-pin pin-four pin-large" type="button" data-place="entrance-four" style="--x: 32%; --y: 96%; --mobile-x: 36%; --mobile-y: 88%;" aria-label="Explore Entrance">
         <img src="images/Image%20(5).png" alt="">
         <span class="pin-name pin-name-graphic"><img src="images/entrance-four-title.png" alt=""></span>
@@ -42,6 +70,92 @@
       </a>
     </header>
   </main>
+
+  <section class="paper-cut-game" id="paper-cut-game" role="dialog" aria-modal="true" aria-label="Paper-cutting and maple maze games" hidden>
+    <button class="paper-cut-close" id="paper-cut-close" type="button" aria-label="Close paper-cutting game">
+      <img src="images/esc-button.png" alt="">
+    </button>
+    <div class="paper-game-countdown" id="paper-game-countdown" role="timer" aria-label="5 seconds remaining" aria-live="off" hidden>
+      <strong id="paper-game-countdown-number" data-value="" aria-hidden="true"></strong>
+    </div>
+    <div class="paper-cut-intro" id="paper-cut-intro" role="status" hidden>
+      <img src="images/108.png" alt="Game time">
+    </div>
+    <button class="paper-cut-stage" id="paper-cut-stage" type="button" aria-label="Continue paper-cutting game" hidden>
+      <img id="paper-cut-stage-image" src="images/109-1.png" alt="Paper-cutting stage 1 of 4">
+    </button>
+    <div class="paper-game-timeout" id="paper-game-timeout" role="status" hidden>
+      <button id="paper-game-retry" type="button" aria-label="Restart paper-cutting game">
+        <img src="images/111-1.png" alt="">
+      </button>
+    </div>
+    <div class="maple-maze-instructions" id="maple-maze-instructions" hidden>
+      <img src="images/110-4.png" alt="Follow the maze and collect the three colored balls at the upper left">
+    </div>
+    <div class="maple-maze" id="maple-maze" hidden>
+      <div class="maple-maze-lives" id="maple-maze-lives" role="status" aria-label="5 lives remaining" aria-live="polite">
+        <strong id="maple-maze-lives-number" data-value="" aria-hidden="true"></strong>
+      </div>
+      <div class="maple-maze-board" id="maple-maze-board" role="img" aria-label="Maze with three highlighted ball targets in the upper-left corner. Collect them all, then return to the map to explore.">
+        <img class="maple-maze-art" src="images/112-2.png" alt="">
+        <div class="maple-maze-ball-markers" aria-hidden="true">
+          <span class="maple-maze-ball-marker" data-ball-target="0,0"></span>
+          <span class="maple-maze-ball-marker" data-ball-target="1,0"></span>
+          <span class="maple-maze-ball-marker" data-ball-target="1,1"></span>
+        </div>
+        <div class="maple-maze-grid" id="maple-maze-grid" aria-hidden="true"></div>
+      </div>
+      <div class="maple-maze-controls" id="maple-maze-controls" role="group" aria-label="Maze movement controls">
+        <img src="images/114-controls.png" alt="" aria-hidden="true">
+        <button type="button" data-maze-direction="up" aria-label="Move up (W)"></button>
+        <button type="button" data-maze-direction="left" aria-label="Move left (A)"></button>
+        <button type="button" data-maze-direction="right" aria-label="Move right (D)"></button>
+        <button type="button" data-maze-direction="down" aria-label="Move down (S)"></button>
+      </div>
+    </div>
+    <div class="maple-maze-game-over" id="maple-maze-game-over" role="status" hidden>
+      <button id="maple-maze-retry" type="button" aria-label="Restart maple maze">
+        <img src="images/111-1.png" alt="">
+      </button>
+    </div>
+    <div class="maple-maze-finish" id="maple-maze-finish" role="status" tabindex="-1" hidden>
+      <img src="images/115-transparent.png" alt="Great!">
+    </div>
+  </section>
+
+  <section class="garden-ball-game" id="garden-ball-game" role="dialog" aria-modal="true" aria-label="Leaf and coloured ball game" hidden>
+    <button class="paper-cut-close" id="garden-ball-close" type="button" aria-label="Close third game">
+      <img src="images/esc-button.png" alt="">
+    </button>
+    <div class="paper-cut-intro" id="garden-ball-intro" role="status" hidden>
+      <img src="images/108.png" alt="Game time">
+    </div>
+    <div class="garden-ball-board" id="garden-ball-board" hidden>
+      <div class="garden-ball-choices" id="garden-ball-choices" role="group" aria-label="Choose a coloured ball">
+        <button type="button" data-garden-ball="0" aria-label="Choose turquoise ball" aria-pressed="false">
+          <img src="images/116-1-ball.png" alt="">
+        </button>
+        <button type="button" data-garden-ball="1" aria-label="Choose blue ball" aria-pressed="false">
+          <img src="images/116-2-ball.png" alt="">
+        </button>
+        <button type="button" data-garden-ball="2" aria-label="Choose orange ball" aria-pressed="false">
+          <img src="images/116-3-ball.png" alt="">
+        </button>
+      </div>
+      <div class="garden-ball-target" id="garden-ball-target" role="img" aria-label="Autumn leaf">
+        <img class="garden-ball-leaf" src="images/116-8-leaf.png" alt="">
+        <div class="garden-ball-drops" id="garden-ball-drops" aria-hidden="true"></div>
+      </div>
+      <button class="garden-ball-stamp" id="garden-ball-stamp" type="button" aria-label="Add good-luck message to the maple" aria-pressed="false">
+        <img src="images/116-9-pencil.png" alt="">
+      </button>
+    </div>
+    <div class="maple-maze-finish garden-ball-finish" id="garden-ball-finish" hidden>
+      <button id="garden-ball-finish-button" type="button" aria-label="Return to the map with your decorated maple">
+        <img src="images/115-transparent.png" alt="">
+      </button>
+    </div>
+  </section>
 
   <section class="detail-overlay" id="location-dialog" role="dialog" aria-modal="true" aria-labelledby="place-title" aria-hidden="true" hidden>
     <button class="overlay-dismiss" type="button" tabindex="-1" aria-label="Close location details"></button>
@@ -75,9 +189,11 @@
           <strong id="swan-score" data-value="0" aria-label="0"><img src="images/swan-number-0.png" alt=""></strong>
           <strong id="swan-time" data-value="10" aria-label="10"><img src="images/swan-number-10.png" alt=""></strong>
         </div>
-        <button class="swan-game-restart" id="swan-game-restart" type="button" hidden>Play again</button>
       </div>
       <p class="swan-game-message" id="swan-game-message" aria-live="polite"></p>
+      <div class="swan-game-intro" id="swan-game-intro" role="status" hidden>
+        <img src="images/108.png" alt="Game time">
+      </div>
       <div class="swan-victory" aria-hidden="true">
         <img src="images/white-swan-transparent.png" alt="">
       </div>
@@ -95,6 +211,7 @@
     </div>
   </section>
 
+  <div class="leaf-fall-layer" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
