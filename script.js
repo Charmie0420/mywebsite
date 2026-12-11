@@ -13,7 +13,7 @@ const places = {
       src: "images/117-3-transparent.png",
       alt: "Hand-drawn tree bench and its name."
     },
-    meta: "Stay for about 3 minutes",
+    meta: "",
     image: "images/Image (1).png",
     alt: "Illustration of a park bench beneath an autumn tree",
     photos: [
@@ -82,7 +82,7 @@ const places = {
       src: "images/117-1-transparent.png",
       alt: "Handwritten text for the autumn trees."
     },
-    meta: "Stay for about 4 minutes",
+    meta: "",
     photos: [
       {
         image: "images/Image (9).jpeg",

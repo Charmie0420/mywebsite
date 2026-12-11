@@ -203,6 +203,10 @@ a:focus-visible {
   transform: translate(-50%, 0) scale(1.03);
 }
 
+.map-pin[data-place="meadow"] {
+  top: calc(var(--y) + 3%);
+}
+
 .pin-name {
   padding: 4px 7px;
   border: 1px solid rgb(255 255 255 / 40%);
@@ -1347,10 +1351,10 @@ a:focus-visible {
 .detail-overlay.floating-details.autumn-tree-active .place-photo {
   position: absolute;
   z-index: 2;
-  top: 0;
+  top: clamp(110px, 16vh, 150px);
   right: 0;
-  width: min(36vw, 520px);
-  height: 320px;
+  width: min(46vw, 680px);
+  height: clamp(340px, 42vh, 420px);
   aspect-ratio: auto;
 }
 
@@ -1848,6 +1852,10 @@ a:focus-visible {
     min-height: 60px;
   }
 
+  .map-pin[data-place="meadow"] {
+    top: calc(var(--mobile-y) + 3%);
+  }
+
   .map-pin.pin-large {
     width: clamp(260px, 72vw, 310px);
   }
@@ -2017,11 +2025,11 @@ a:focus-visible {
   }
 
   .detail-overlay.floating-details.autumn-tree-active .place-photo {
-    top: clamp(110px, 22vh, 150px);
+    top: clamp(140px, 26vh, 180px);
     right: 0;
     bottom: auto;
-    width: min(72vw, 330px);
-    height: min(46vw, 180px);
+    width: min(82vw, 380px);
+    height: min(52vw, 220px);
   }
 
   .detail-overlay.floating-details.autumn-tree-active .place-copy > p {
